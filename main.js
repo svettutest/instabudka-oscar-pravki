@@ -158,8 +158,8 @@
   if (prSek && stage) {
     const $ = s => prSek.querySelector(s);
     const simg = $('[data-pr-img]'), tekst = $('[data-pr-tekst]');
-    const cg = $('[data-pr-cg]'), cf = $('[data-pr-cf]'), ovCur = $('[data-pr-ov-cur]'), box = $('[data-pr-box]');
-    const cur = $('[data-pr-cur]'), curLogo = $('[data-pr-cur-logo]'), strip = $('[data-pr-strip]'), stLogo = $('[data-pr-st-logo]');
+    const ovCur = $('[data-pr-ov-cur]'), box = $('[data-pr-box]'), sht = $('[data-pr-sht]');
+    const curLogo = $('[data-pr-cur-logo]'), strip = $('[data-pr-strip]'), stLogo = $('[data-pr-st-logo]');
     const vvod = $('[data-pr-brand]'), cname = $('[data-pr-cname]'), file = $('[data-pr-file]'), lx = $('[data-pr-x]'), upl = $('[data-pr-up]'), tog = $('[data-pr-toggle]');
     const parse = v => { const p = v.split('|'); return { src: p[0], w: +p[1], h: +p[2], box: p[3].split(',').map(Number), cur: p[4].split(',').map(Number), st: p[5].split(',').map(Number) }; };
     const SET = { wide: parse(stage.dataset.wide), tall: parse(stage.dataset.tall) };
@@ -168,7 +168,6 @@
     function layout() {
       const k = uzko.matches ? SET.tall : SET.wide;
       if (simg.getAttribute('src') !== k.src) simg.src = k.src;
-      if (cg.getAttribute('src') !== k.src) { cg.src = k.src; cf.src = k.src; }
       const W = prSek.clientWidth; let w, h, top, left;
       if (uzko.matches) {
         w = W; h = W * k.h / k.w; top = 0; left = 0;
@@ -181,8 +180,7 @@
       }
       Object.assign(stage.style, { width: w + 'px', height: h + 'px', top: top + 'px', left: left + 'px' });
       place(box, k.box); place(ovCur, k.cur);
-      // штора: внутри тот же кадр, сдвинутый так, чтобы совпал
-      [cg, cf].forEach(im => { im.style.inset = 'auto'; im.style.width = (100 / k.cur[2] * 100) + '%'; im.style.height = (100 / k.cur[3] * 100) + '%'; im.style.left = (-k.cur[0] / k.cur[2] * 100) + '%'; im.style.top = (-k.cur[1] / k.cur[3] * 100) + '%'; });
+      pokazatShtoru();
       Object.assign(curLogo.style, { left: '10%', top: '20%', width: '80%', height: '26%' });
       Object.assign(strip.style, { left: k.st[0] + '%', top: k.st[1] + '%', width: k.st[2] + '%' });
       strip.style.setProperty('--rot', k.st[3] + 'deg');
@@ -192,39 +190,46 @@
     }
     window.addEventListener('resize', layout); uzko.addEventListener('change', layout); simg.addEventListener('load', layout);
 
-    /* цвета штор, которые есть у Инстабудки (Елизавета 26.11) */
-    const SHTORY = [['orig', 'красный', '#a3161e'], ['#141414', 'чёрный'], ['#f3efe7', 'белый'], ['#e6d2b0', 'бежевый'], ['#a47fc6', 'лиловый'], ['#4e8a2c', 'зелёный травяной'], ['#1c3a8f', 'синий']];
-    const lum = h => { const r = parseInt(h.substr(1, 2), 16) / 255, g = parseInt(h.substr(3, 2), 16) / 255, b = parseInt(h.substr(5, 2), 16) / 255; return .2126 * r + .7152 * g + .0722 * b; };
-    let cvet = 'orig', curL = .12, logoUrl = null, ink = null, ej;
+    /* цвета штор, которые есть у Инстабудки (Елизавета 26.11). Каждая штора сделана в ChatGPT из этого же кадра,
+       лежит в img/shtora/shir-<цвет>.jpg (компьютер) и vys-<цвет>.jpg (телефон); красная это исходный кадр.
+       [ключ, название, цвет кружка, светлая ли штора (тогда логотип на ней тёмный)] */
+    const SHTORY = [['orig', 'красный', '#9e0a10', 0], ['chernyy', 'чёрный', '#1b1611', 0], ['belyy', 'белый', '#ece0d2', 1], ['bezhevyy', 'бежевый', '#d6a06b', 1],
+      ['lilovyy', 'лиловый', '#b48bb0', 1], ['zelenyy', 'зелёный травяной', '#557a12', 0], ['siniy', 'синий', '#14307a', 0]];
+    let cvet = SHTORY[0], logoUrl = null, ink = null, ej;
     const sw = $('[data-pr-swatches]');
+    const papka = () => (uzko.matches ? 'vys' : 'shir');
+    function pokazatShtoru() {
+      if (cvet[0] === 'orig') { sht.classList.remove('is-on'); return; }
+      const src = `img/shtora/${papka()}-${cvet[0]}.jpg`;
+      if (sht.getAttribute('src') === src) { sht.classList.add('is-on'); return; }
+      const nov = new Image();
+      nov.onload = () => { sht.src = src; sht.classList.add('is-on'); };
+      nov.src = src;
+    }
     function press(el) { sw.querySelectorAll('.pr-dot').forEach(x => x.setAttribute('aria-pressed', 'false')); el.setAttribute('aria-pressed', 'true'); }
-    function setColor(hex, nm) {
-      cvet = hex;
-      if (hex !== 'orig') {
-        const L = lum(hex); curL = L; cur.style.setProperty('--c', hex);
-        // светлые шторы: ярче и складки мягче, иначе белая выходит серой
-        cur.style.setProperty('--b', Math.max(.5, Math.min(L > .8 ? 6 : 4.4, L / 0.145)).toFixed(2));
-        cur.style.setProperty('--f', L > .8 ? .18 : L > .5 ? .3 : .55);
-      }
-      else curL = .12;
-      cname.textContent = nm; brend.shtora = nm; syncCurtain(); eject();
+    function setColor(c) {
+      cvet = c; cname.textContent = c[1]; brend.shtora = c[1];
+      pokazatShtoru(); syncCurtain(); eject();
     }
     SHTORY.forEach((c, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'pr-dot'; b.title = c[1];
       b.setAttribute('aria-label', 'Штора: ' + c[1]); b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
-      b.innerHTML = `<i style="--c:${c[0] === 'orig' ? c[2] : c[0]}"></i>`;
-      b.addEventListener('click', () => { press(b); setColor(c[0], c[1]); });
+      b.innerHTML = `<i style="--c:${c[2]}"></i>`;
+      b.addEventListener('click', () => { press(b); setColor(c); });
       sw.appendChild(b);
     });
+    // остальные шторы подгружаем заранее, когда примерка рядом
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { SHTORY.slice(1).forEach(c => { const im = new Image(); im.src = `img/shtora/${papka()}-${c[0]}.jpg`; }); io.disconnect(); } }, { rootMargin: '600px' });
+      io.observe(prSek);
+    }
     const imya = () => (vvod.value.trim() || 'PHOTOAUTOMAT').toUpperCase();
     function syncCurtain() {
       const on = tog.getAttribute('aria-pressed') === 'true';
       curLogo.classList.toggle('show', on);
-      cur.classList.toggle('on', cvet !== 'orig' || on);
-      if (cvet === 'orig' && on) { cur.style.setProperty('--c', '#a3161e'); cur.style.setProperty('--b', '1.4'); }
-      const svetlyy = curL < .45;
-      curLogo.style.color = svetlyy ? '#f3eadb' : '#1b1510';
-      curLogo.innerHTML = logoUrl && ink ? `<img src="${svetlyy ? ink.light : ink.dark}" alt="">` : imya();
+      const svetlaya = cvet[3] === 1;
+      curLogo.style.color = svetlaya ? '#1b1510' : '#f3eadb';
+      curLogo.innerHTML = logoUrl && ink ? `<img src="${svetlaya ? ink.dark : ink.light}" alt="">` : imya();
     }
     function fitBox() { if (logoUrl) return; const t = imya(), bw = +box.dataset.bw || 300; box.style.fontSize = Math.min(bw * 0.072, bw * 0.86 / (t.length * 1.02)) + 'px'; }
     function render() {
