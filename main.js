@@ -408,6 +408,9 @@
   async function syomka() {
     if (idetSyomka) return; idetSyomka = true;
     oshK.hidden = true; gotovo.hidden = true; tochki.forEach(t => t.classList.remove('is-on'));
+    // лента-пример уходит из лотка, пока снимаем свою
+    if (G) G.set(lentaK, { x: 0, y: -lentaK.offsetHeight - 4, rotation: 0 }); else lentaK.style.transform = 'translateY(-110%)';
+    lentaK.alt = 'Ваша лента из четырёх кадров';
     razdelK.classList.remove('est-lenta');
     ekran.scrollIntoView({ behavior: tiho ? 'auto' : 'smooth', block: 'center' });
     let potok;
@@ -442,6 +445,16 @@
     lentaK.src = url;
     document.querySelector('[data-skachat]').href = url;
     idetSyomka = false;
+  }
+  // пока посетитель не снял свою, в лотке печатается лента-пример, чтобы было видно, что получится
+  if (lentaK && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || razdelK.classList.contains('est-lenta')) return;
+      io.disconnect();
+      const pusk = () => pechatLentu(lentaK.parentElement, lentaK, false);
+      lentaK.complete && lentaK.naturalWidth ? pusk() : lentaK.addEventListener('load', pusk, { once: true });
+    }, { threshold: .4 });
+    io.observe(lentaK.closest('.lotok'));
   }
   if (startK) {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
