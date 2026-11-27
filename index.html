@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Фотобудка «Оскар» в аренду в Москве · Инстабудка</title>
+<meta name="description" content="Элегантная фотобудка с бархатной шторой на ваше событие в Москве. Доставка, монтаж, администратор, печать без ограничений. Лайтбокс, штору и фото оденем в ваш бренд.">
+<meta property="og:title" content="Фотобудка «Оскар» в аренду · Инстабудка">
+<meta property="og:description" content="Элегантная фотобудка с бархатной шторой на ваше событие в Москве.">
+<meta property="og:image" content="img/geroy-shir.jpg">
+<meta name="theme-color" content="#0b0405">
+<link rel="preload" href="fonts/CormorantSC-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GoodVibesPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/geroy-shir.jpg" as="image" media="(min-width: 761px)">
+<link rel="preload" href="img/geroy-vys.jpg" as="image" media="(max-width: 760px)">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- вспышка при открытии: отсчёт, как на экране будки -->
+<div class="vspyshka" data-vspyshka aria-hidden="true"><span class="vspyshka__cifra" data-otschet>3</span><span class="vspyshka__svet"></span></div>
+
+<header class="shapka">
+  <div class="wrap shapka__in">
+    <a class="shapka__logo" href="https://instabudka.ru" aria-label="Инстабудка"><img src="img/logo-instabudka-gold.svg" alt="Инстабудка" width="472" height="148"></a>
+    <nav class="shapka__svyaz">
+      <a class="shapka__tel" href="tel:+74951069777">+7 495 106-97-77</a>
+      <a class="knopka knopka--kontur knopka--malaya" href="https://t.me/instabudka" target="_blank" rel="noopener" data-napisat><i class="ic" style="--i:url(icons/chat-circle-dots.svg)"></i><span>Написать</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. Первый экран: оффер и проверка даты в два касания -->
+<section class="geroy" id="nachalo">
+  <div class="geroy__foto" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="img/geroy-vys.jpg"><img src="img/geroy-shir.jpg" alt="" width="1672" height="941" fetchpriority="high"></picture></div>
+  <div class="wrap geroy__in">
+    <div class="geroy__tekst">
+      <p class="metka">Фотоавтомат «Оскар» · аренда в Москве</p>
+      <h1><span class="h1__kaps">Элегантная фотобудка</span> <em>с бархатной шторой на ваше событие</em></h1>
+      <p class="geroy__pod">Привезём, соберём и оставим администратора на весь вечер. Лайтбокс, штору и фото оденем в ваш бренд.</p>
+      <form class="data-bystro" data-bystro novalidate>
+        <label class="data-bystro__pole">
+          <span>Дата события</span>
+          <b class="data-pokaz" data-pokaz>выберите день</b>
+          <input type="date" name="data" data-data required aria-label="Дата события">
+        </label>
+        <button class="knopka" type="submit"><i class="ic" style="--i:url(icons/chat-circle-dots.svg)"></i><span>Проверить дату</span></button>
+      </form>
+      <p class="geroy__ili">Быстро ответим, свободна ли будка. Или позвоните <a href="tel:+74951069777" class="nowrap">+7 495 106-97-77</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Расчёт: лента печатается с выбором -->
+<section class="razdel raschet" id="raschet">
+  <div class="wrap raschet__setka">
+    <div class="raschet__vybor">
+      <h2>Расчёт <em>на вашу дату</em></h2>
+      <p class="razdel__lid">Выберите дату, часы и оформление. Лента с расчётом уйдёт менеджеру в мессенджер.</p>
+
+      <form data-raschet novalidate>
+        <div class="pole">
+          <label for="r-data">Дата события</label>
+          <span class="data-ramka"><b class="data-pokaz" data-pokaz>выберите день</b><input id="r-data" type="date" name="data" data-data required></span>
+          <p class="pole__oshibka" data-oshibka>Выберите дату, и мы проверим, свободна ли будка</p>
+        </div>
+        <fieldset class="pole">
+          <legend>Сколько часов</legend>
+          <div class="fishki">
+            <label class="fishka"><input type="radio" name="chasy" value="4"><span>4</span></label>
+            <label class="fishka"><input type="radio" name="chasy" value="5"><span>5</span></label>
+            <label class="fishka"><input type="radio" name="chasy" value="6" checked><span>6</span></label>
+            <label class="fishka"><input type="radio" name="chasy" value="7"><span>7</span></label>
+            <label class="fishka"><input type="radio" name="chasy" value="8"><span>8</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="pole">
+          <legend>Оформление</legend>
+          <div class="fishki">
+            <label class="fishka fishka--shir"><input type="radio" name="vid" value="классика" checked><span>Классика</span></label>
+            <label class="fishka fishka--shir"><input type="radio" name="vid" value="в нашем бренде" data-vid-brend><span>В нашем бренде</span></label>
+          </div>
+        </fieldset>
+        <ul class="vhodit-spisok" data-vhodit>
+          <li>Доставка в пределах МКАД</li>
+          <li>Монтаж до гостей и демонтаж без доплаты</li>
+          <li data-v-admin>Администратор все 6 часов</li>
+          <li>Печать фото без ограничений</li>
+          <li data-v-vid>Классика: золото и красный бархат</li>
+        </ul>
+      </form>
+    </div>
+
+    <div class="raschet__lotok">
+      <div class="lotok" data-lotok>
+        <span class="lotok__in">
+          <span class="lotok__guba" aria-hidden="true"></span>
+          <span class="lenta" data-lenta>
+            <span class="lenta__kadr"><small>дата</small><b data-z="data">?</b></span>
+            <span class="lenta__kadr"><small>часы</small><b data-z="chasy">6</b></span>
+            <span class="lenta__kadr"><small>вид</small><b data-z="vid">классика</b></span>
+            <span class="lenta__kadr lenta__kadr--foto"><img src="img/kadr-gost.jpg" alt="" width="332" height="260"></span>
+          </span>
+        </span>
+      </div>
+      <p class="raschet__itog" data-itog>Сумму на вашу дату менеджер пришлёт в ответ</p>
+      <button class="knopka knopka--bolshaya" type="button" data-otpravit><i class="ic" style="--i:url(icons/chat-circle-dots.svg)"></i><span>Проверить дату</span></button>
+      <p class="raschet__ili">или позвоните <a href="tel:+74951069777" class="nowrap">+7 495 106-97-77</a><br>Пн–Пт 10:00–20:00</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Попробуйте: лента с камеры посетителя -->
+<section class="razdel probuy" id="probuy">
+  <div class="wrap probuy__setka">
+    <div class="probuy__tekst">
+      <h2>Попробуйте <em>прямо сейчас</em></h2>
+      <p class="razdel__lid">Четыре кадра с камеры вашего телефона или компьютера, как в будке. Лента остаётся только у вас.</p>
+      <button class="knopka" type="button" data-kamera-start><i class="ic" style="--i:url(icons/camera.svg)"></i><span>Сделать ленту</span></button>
+      <p class="probuy__oshibka" data-kamera-oshibka hidden></p>
+
+    </div>
+    <div class="probuy__budka">
+      <div class="ekran" data-ekran>
+        <video class="ekran__video" playsinline muted data-kamera-video></video>
+        <span class="ekran__podskazka" data-ekran-podskazka>Смотри в камеру!</span>
+        <span class="ekran__otschet" data-ekran-otschet></span>
+        <span class="ekran__kadry" data-ekran-kadry><i></i><i></i><i></i><i></i></span>
+        <span class="ekran__vspyshka" data-ekran-vspyshka></span>
+      </div>
+      <div class="lotok lotok--kamera">
+        <span class="lotok__in">
+          <span class="lotok__guba" aria-hidden="true"></span>
+          <img class="lenta lenta--kamera" data-lenta-kamera alt="Ваша лента из четырёх кадров" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+        </span>
+      </div>
+      <div class="probuy__deystviya" data-kamera-gotovo hidden>
+        <a class="knopka knopka--kontur" href="#" download="lenta-oskar.jpg" data-skachat>Сохранить ленту</a>
+        <button class="knopka knopka--kontur" type="button" data-kamera-zanovo>Ещё раз</button>
+        <a class="knopka" href="#raschet">Проверить дату</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Примерка: свой логотип на лайтбоксе, шторе и ленте, цвет шторы -->
+<section class="razdel primerka" id="primerka">
+  <div class="primerka__scena" aria-hidden="true">
+    <div class="pr-stage" data-pr-stage
+      data-wide="img/primerka-shir.jpg|1672|941|36.54,14.61,26.26,7.81|46.53,23.38,11.72,47.61|68,19,8.2,5"
+      data-tall="img/primerka-vys.jpg|941|1672|20.51,19.08,58.77,5.20|41.87,25.12,25.93,37.08|82.5,24,15,6">
+      <img class="pr-base" data-pr-img src="img/primerka-shir.jpg" alt="" loading="lazy">
+      <div class="pr-ov" data-pr-ov-cur><div class="pr-cur" data-pr-cur><img class="pr-cur-g" data-pr-cg alt=""><div class="pr-cur-t"></div><div class="pr-ov pr-cur-logo" data-pr-cur-logo></div><img class="pr-cur-f" data-pr-cf alt=""></div></div>
+      <div class="pr-ov pr-box" data-pr-box>PHOTOAUTOMAT</div>
+      <div class="pr-strip" data-pr-strip><img class="pr-paper" src="img/primerka-lenta.jpg" alt="" loading="lazy"><div class="pr-st-logo" data-pr-st-logo>PHOTOAUTOMAT</div></div>
+    </div>
+  </div>
+  <div class="primerka__in" data-pr-tekst>
+    <h2>Примерьте фотобудку <em>под свой бренд</em></h2>
+    <p class="razdel__lid">Загрузите логотип и выберите цвет шторы. Так будка и фотолента будут выглядеть на вашем вечере.</p>
+    <div class="pr-tools" role="group" aria-label="Примерка">
+      <div class="pr-ryad">
+        <label class="knopka knopka--kontur knopka--malaya pr-up" for="pr-logo"><i class="ic" style="--i:url(icons/upload-simple.svg)"></i><span data-pr-up>Загрузить логотип</span></label>
+        <input class="sr" id="pr-logo" type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" data-pr-file>
+        <button class="pr-x" type="button" data-pr-x hidden>убрать</button>
+      </div>
+      <p class="pr-cl">Штора <b data-pr-cname>красный</b></p>
+      <div class="pr-ryad pr-dots" data-pr-swatches></div>
+      <button class="pr-toggle" type="button" aria-pressed="false" data-pr-toggle><span class="pr-knob"></span>Логотип на шторе</button>
+      <input class="pr-nm" type="text" maxlength="24" placeholder="или впишите название бренда" aria-label="Название бренда" autocomplete="off" data-pr-brand>
+    </div>
+    <a class="knopka" href="#raschet" data-v-brend><i class="ic" style="--i:url(icons/chat-circle-dots.svg)"></i><span>Проверить дату</span></a>
+  </div>
+</section>
+
+<!-- 5. Чем отличается: фото целиком, без обрезки -->
+<section class="razdel otl" id="otlichie">
+  <div class="wrap">
+    <h2>Чем она отличается <em>от обычной будки</em></h2>
+    <div class="otl__ryad">
+      <article class="otl__kartochka otl__kartochka--4">
+        <figure style="--ar:3/4"><img src="img/otl-metall.jpg" alt="Фотобудка «Оскар» в зале отеля с лепниной и деревянными панелями" loading="lazy" width="960" height="1280"></figure>
+<div class="otl__tekst">
+          <h3>Металл цвета шампань</h3>
+          <p>Лаконичный дизайн, благородный оттенок металла и&nbsp;атмосфера классического Голливуда. Выразительный дизайн, который не&nbsp;требует дополнительных декораций.</p>
+        </div>
+      </article>
+      <article class="otl__kartochka otl__kartochka--8">
+        <figure style="--ar:1586/992"><img src="img/otl-laytboks.jpg" alt="Лайтбокс PHOTOAUTOMAT над бархатной шторой" loading="lazy" width="1586" height="992"></figure>
+<div class="otl__tekst">
+          <h3>Лайтбокс с акцентом на бренд</h3>
+          <p>Индивидуальное оформление лайтбокса и нанесение акцентных стикеров на корпус. Фирменный стиль вашего бренда гармонично интегрируется в&nbsp;дизайн фотобудки, сохраняя её оригинальную эстетику.</p>
+        </div>
+      </article>
+    </div>
+    <div class="otl__ryad">
+      <article class="otl__kartochka otl__kartochka--4">
+        <figure style="--ar:3/4"><img src="img/otl-administrator.jpg" alt="Администратор в костюме выглядывает из-за бархатной шторы" loading="lazy" width="959" height="1280"></figure>
+<div class="otl__tekst">
+          <h3>Техническое сопровождение</h3>
+          <p>Администратор в элегантном костюме.</p>
+        </div>
+      </article>
+      <article class="otl__kartochka otl__kartochka--8">
+        <figure style="--ar:1600/1066"><img src="img/otl-rezhimy.jpg" alt="Лента из четырёх кадров в лотке фотобудки" loading="lazy" width="1600" height="1066"></figure>
+<div class="otl__tekst">
+          <h3>3 режима съёмки</h3>
+          <p>Портретный режим, групповой, фишай. В&nbsp;будке встроенный бьюти-фильтр, можем поставить и другие фильтры.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Где стояла: фото по высоте, ширина своя у каждого -->
+<section class="razdel gde" id="gde">
+  <div class="wrap">
+    <h2>Где она <em>уже стояла</em></h2>
+  </div>
+  <div class="gde__lenta" data-gde-lenta>
+    <figure class="gde__kadr" style="--ar:1400/933"><img src="img/gde-carlton.jpg" alt="Фотобудка «Оскар» в отеле The Carlton Moscow" loading="lazy" width="1400" height="933"><figcaption>Отель The Carlton Moscow</figcaption></figure>
+    <figure class="gde__kadr" style="--ar:1080/1920"><img src="img/gde-muzey-otp.jpg" alt="Фотобудка в брендинге ОТП Банка в Музее русского импрессионизма" loading="lazy" width="1080" height="1920"><figcaption>Музей русского импрессионизма, брендинг ОТП Банка</figcaption></figure>
+    <figure class="gde__kadr" style="--ar:720/1280"><img src="img/gde-gum.jpg" alt="Фотобудка в ГУМе в драпировке из золотого бархата с розами" loading="lazy" width="720" height="1280"><figcaption>В ГУМе</figcaption></figure>
+    <figure class="gde__kadr" style="--ar:720/1280"><img src="img/gde-galereya.jpg" alt="Фотобудка в светлой галерее" loading="lazy" width="720" height="1280"><figcaption>Галерея</figcaption></figure>
+    <figure class="gde__kadr" style="--ar:960/1280"><img src="img/gde-zal-otelya.jpg" alt="Фотобудка у деревянных панелей в зале отеля" loading="lazy" width="960" height="1280"><figcaption>Зал отеля</figcaption></figure>
+    <figure class="gde__kadr" style="--ar:1400/788"><img src="img/gde-loft.jpg" alt="Фотобудка в лофте" loading="lazy" width="1400" height="788"><figcaption>В лофте</figcaption></figure>
+  </div>
+</section>
+
+<!-- 7. Для гостя -->
+<section class="razdel gost" id="gost">
+  <div class="wrap">
+    <h2>Как это <em>для гостя</em></h2>
+    <div class="gost__setka">
+      <figure class="gost__kadr">
+        <span class="gost__ramka"><video src="media/ekran-otschet.mp4" poster="media/ekran-otschet.jpg" muted loop playsinline preload="none" data-vidno aria-label="Экран будки: отсчёт и четыре кадра"></video></span>
+        <figcaption><em>Заходит за штору</em> и нажимает на экран. Гости снимаются стоя: отсчёт, четыре кадра подряд.</figcaption>
+      </figure>
+      <figure class="gost__kadr gost__kadr--nizhe">
+        <span class="gost__ramka"><video src="media/lenta-iz-lotka.mp4" poster="media/lenta-iz-lotka.jpg" muted loop playsinline preload="none" data-vidno aria-label="Гость забирает ленту из лотка"></video></span>
+        <figcaption><em>Забирает ленту</em> из лотка на боковине и уносит с собой.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Что входит: карточка-приглашение -->
+<section class="razdel vhodit" id="vhodit">
+  <div class="wrap">
+    <div class="priglashenie">
+      <h2>Что входит <em>в аренду</em></h2>
+      <ol class="priglashenie__spisok">
+        <li><span>I</span><h3>Привозим и собираем</h3><p>Монтаж около 2,5 часа. Приедем заранее, до гостей, без доплаты.</p></li>
+        <li><span>II</span><h3>Администратор всё событие</h3><p>Помогает гостям и следит за печатью. Обычно будка работает <span class="nowrap">6–8 часов</span>.</p></li>
+        <li><span>III</span><h3>Печать без ограничений</h3><p>Сколько гостей, столько фотографий.</p></li>
+        <li><span>IV</span><h3>Оформление фото</h3><p>Индивидуальное оформление фотографий и интерфейса уже включено в стоимость.</p></li>
+      </ol>
+      <p class="priglashenie__niz">Доставка в пределах МКАД входит в аренду</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Нам доверяли -->
+<section class="razdel doverie" id="doverie">
+  <div class="wrap">
+    <h2>Нам <em>доверяли</em></h2>
+    <ul class="cifry">
+      <li><b>13</b><span>лет на рынке</span></li>
+      <li><b>2000+</b><span>проектов</span></li>
+      <li><b>свои</b><span>производство и инженеры</span></li>
+      <li><b>2014</b><span>товарный знак с этого года</span></li>
+    </ul>
+  </div>
+  <div class="logotipy" aria-label="Клиенты: Jaguar, Land Rover, Mercedes-Benz, Samsung, Intel, L'Oréal Luxe, Альфа-Банк, PayPal, VMware, Escada, Интерфакс, Одноклассники, adidas, Rémy Martin, IBM, KIA">
+    <div class="logotipy__dorozhka" data-dorozhka>
+      <span class="logo" style="--l:url(logos/jaguar.png);--w:96px"></span>
+      <span class="logo" style="--l:url(logos/landrover.png);--w:74px"></span>
+      <span class="logo" style="--l:url(logos/mercedes.png);--w:150px"></span>
+      <span class="logo" style="--l:url(logos/samsung.svg);--w:118px"></span>
+      <span class="logo" style="--l:url(logos/intel.svg);--w:70px"></span>
+      <span class="logo" style="--l:url(logos/loreal.png);--w:92px"></span>
+      <span class="logo" style="--l:url(logos/alfabank.png);--w:116px"></span>
+      <span class="logo" style="--l:url(logos/paypal.svg);--w:44px"></span>
+      <span class="logo" style="--l:url(logos/vmware.svg);--w:110px"></span>
+      <span class="logo" style="--l:url(logos/escada.png);--w:120px"></span>
+      <span class="logo" style="--l:url(logos/interfax.png);--w:112px"></span>
+      <span class="logo" style="--l:url(logos/odnoklassniki.svg);--w:30px"></span>
+      <span class="logo" style="--l:url(logos/adidas.svg);--w:62px"></span>
+      <span class="logo" style="--l:url(logos/remymartin.png);--w:124px"></span>
+      <span class="logo" style="--l:url(logos/ibm.png);--w:80px"></span>
+      <span class="logo" style="--l:url(logos/kia.png);--w:76px"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Вопросы -->
+<section class="razdel voprosy" id="voprosy">
+  <div class="wrap wrap--uzko">
+    <h2>Вопросы</h2>
+    <details class="vopros"><summary>Сколько стоит «Оскар»?<i class="ic" style="--i:url(icons/plus.svg)"></i></summary><p>Считаем под событие: дата, часы, нужен ли брендинг. Выберите их в расчёте выше, и менеджер пришлёт сумму.</p></details>
+    <details class="vopros"><summary>Сколько времени нужно на монтаж?<i class="ic" style="--i:url(icons/plus.svg)"></i></summary><p>Около 2,5 часа. Можем собрать будку заранее, до гостей, без доплаты.</p></details>
+    <details class="vopros"><summary>Кто будет у будки?<i class="ic" style="--i:url(icons/plus.svg)"></i></summary><p>Наш администратор, всё время работы.</p></details>
+    <details class="vopros"><summary>А если площадка за МКАД?<i class="ic" style="--i:url(icons/plus.svg)"></i></summary><p>Доставка в пределах МКАД входит в аренду. Про площадку за МКАД <a href="https://t.me/instabudka" target="_blank" rel="noopener" data-napisat>напишите менеджеру</a>.</p></details>
+    <a class="knopka voprosy__knopka" href="#raschet">Проверить дату</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="podval">
+  <div class="wrap podval__in">
+    <div class="podval__brend">
+      <img src="img/logo-instabudka-gold.svg" alt="Инстабудка" width="472" height="148" loading="lazy">
+      <p>13 лет · Москва, Варшавское шоссе, 33, стр. 4<br>Пн–Пт 10:00–20:00</p>
+    </div>
+    <ul class="podval__svyaz">
+      <li><a href="tel:+74951069777"><i class="ic" style="--i:url(icons/phone.svg)"></i>+7 495 106-97-77</a></li>
+      <li><a href="https://t.me/instabudka" target="_blank" rel="noopener" data-napisat><i class="ic" style="--i:url(icons/chat-circle-dots.svg)"></i>Написать менеджеру</a></li>
+      <li><a href="mailto:info@instabudka.ru"><i class="ic" style="--i:url(icons/envelope-simple.svg)"></i>info@instabudka.ru</a></li>
+      <li><a href="https://vk.com/instabudka" target="_blank" rel="noopener"><i class="ic" style="--i:url(icons/arrow-right.svg)"></i>ВКонтакте</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="nizbar" data-nizbar>
+  <a class="knopka" href="#raschet" data-nizbar-data>Проверить дату</a>
+  <a class="krug" href="https://t.me/instabudka" target="_blank" rel="noopener" aria-label="Написать менеджеру" data-napisat><i class="ic" style="--i:url(icons/chat-circle-dots.svg)"></i></a>
+</div>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
