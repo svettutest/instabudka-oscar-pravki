@@ -620,6 +620,8 @@ main::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
 .pr-paper { width: 100%; height: auto; border-radius: 2px; }
 .pr-st-logo { position: absolute; left: 8%; right: 8%; top: 86.5%; height: 11%; display: flex; align-items: center; justify-content: center; color: #2a211b; font-family: var(--sans); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
 .pr-st-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pr-st-logo.is-novoe > * { animation: pr-proyav .6s var(--ease) both; }
+@keyframes pr-proyav { from { opacity: 0; } to { opacity: 1; } }
 .pr-strip.eject { animation: pr-eject 1.1s var(--ease) both; }
 @keyframes pr-eject { 0% { opacity: 0; transform: translateY(-14%) rotate(0deg) scale(.92); } 60% { opacity: 1; } 100% { opacity: 1; transform: translateY(0) rotate(var(--rot, 5deg)) scale(1); } }
 

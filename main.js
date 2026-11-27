@@ -195,7 +195,7 @@
        [ключ, название, цвет кружка, светлая ли штора (тогда логотип на ней тёмный)] */
     const SHTORY = [['orig', 'красный', '#9e0a10', 0], ['chernyy', 'чёрный', '#1b1611', 0], ['belyy', 'белый', '#ece0d2', 1], ['bezhevyy', 'бежевый', '#d6a06b', 1],
       ['lilovyy', 'лиловый', '#b48bb0', 1], ['zelenyy', 'зелёный травяной', '#557a12', 0], ['siniy', 'синий', '#14307a', 0]];
-    let cvet = SHTORY[0], logoUrl = null, ink = null, ej;
+    let cvet = SHTORY[0], logoUrl = null, ink = null;
     const sw = $('[data-pr-swatches]');
     const papka = () => (uzko.matches ? 'vys' : 'shir');
     function pokazatShtoru() {
@@ -209,7 +209,7 @@
     function press(el) { sw.querySelectorAll('.pr-dot').forEach(x => x.setAttribute('aria-pressed', 'false')); el.setAttribute('aria-pressed', 'true'); }
     function setColor(c) {
       cvet = c; cname.textContent = c[1]; brend.shtora = c[1];
-      pokazatShtoru(); syncCurtain(); eject();
+      pokazatShtoru(); syncCurtain();
     }
     SHTORY.forEach((c, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'pr-dot'; b.title = c[1];
@@ -238,8 +238,10 @@
       else { box.textContent = t; stLogo.textContent = t; fitBox(); }
       syncCurtain();
     }
+    // лента выезжает один раз, когда примерку видно; дальше логотип на ней меняется на месте, лента не прыгает
     function eject() { strip.classList.remove('eject'); void strip.offsetWidth; strip.classList.add('eject'); }
-    vvod.addEventListener('input', () => { brend.tekst = vvod.value.trim(); render(); clearTimeout(ej); ej = setTimeout(eject, 350); });
+    function obnovitLentu() { stLogo.classList.remove('is-novoe'); void stLogo.offsetWidth; stLogo.classList.add('is-novoe'); }
+    vvod.addEventListener('input', () => { brend.tekst = vvod.value.trim(); render(); });
     // логотип на шторе печатается одним цветом, как вышивка
     function makeInk(url, done) {
       const im = new Image();
@@ -262,10 +264,10 @@
     file.addEventListener('change', () => {
       const f = file.files && file.files[0]; if (!f) return;
       if (logoUrl) URL.revokeObjectURL(logoUrl);
-      logoUrl = URL.createObjectURL(f); ink = null; lx.hidden = false; upl.textContent = 'Другой логотип'; brend.logo = true; render(); eject();
+      logoUrl = URL.createObjectURL(f); ink = null; lx.hidden = false; upl.textContent = 'Другой логотип'; brend.logo = true; render(); obnovitLentu();
       makeInk(logoUrl, r => { ink = r; syncCurtain(); });
     });
-    lx.addEventListener('click', () => { if (logoUrl) URL.revokeObjectURL(logoUrl); logoUrl = null; ink = null; file.value = ''; lx.hidden = true; upl.textContent = 'Загрузить логотип'; brend.logo = false; render(); eject(); });
+    lx.addEventListener('click', () => { if (logoUrl) URL.revokeObjectURL(logoUrl); logoUrl = null; ink = null; file.value = ''; lx.hidden = true; upl.textContent = 'Загрузить логотип'; brend.logo = false; render(); obnovitLentu(); });
     tog.addEventListener('click', () => { tog.setAttribute('aria-pressed', tog.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); syncCurtain(); });
     layout(); render();
     // лента выезжает, когда примерку видно
