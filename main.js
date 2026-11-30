@@ -232,9 +232,11 @@
       curLogo.innerHTML = logoUrl && ink ? `<img src="${svetlaya ? ink.dark : ink.light}" alt="">` : imya();
     }
     function fitBox() { if (logoUrl) return; const t = imya(), bw = +box.dataset.bw || 300; box.style.fontSize = Math.min(bw * 0.072, bw * 0.86 / (t.length * 1.02)) + 'px'; }
+    // светлый логотип (белый на тёмном) на светлом лайтбокс и белой ленте печатаем тёмным, иначе его не видно
+    const naSvetlom = () => (logoSvetlyy && ink ? ink.dark : logoUrl);
     function render() {
       const t = imya();
-      if (logoUrl) { box.innerHTML = `<img class="pr-box-logo" src="${logoUrl}" alt="">`; stLogo.innerHTML = `<img src="${logoUrl}" alt="">`; }
+      if (logoUrl) { box.innerHTML = `<img class="pr-box-logo" src="${naSvetlom()}" alt="">`; stLogo.innerHTML = `<img src="${naSvetlom()}" alt="">`; }
       else { box.textContent = t; stLogo.textContent = t; fitBox(); }
       syncCurtain();
     }
@@ -242,6 +244,54 @@
     function eject() { strip.classList.remove('eject'); void strip.offsetWidth; strip.classList.add('eject'); }
     function obnovitLentu() { stLogo.classList.remove('is-novoe'); void stLogo.offsetWidth; stLogo.classList.add('is-novoe'); }
     vvod.addEventListener('input', () => { brend.tekst = vvod.value.trim(); render(); });
+    /* загруженный логотип готовим под печать: убираем сплошной фон вокруг (белый квадрат jpg и т. п.),
+       обрезаем пустые поля, чтобы логотип занял лайтбокс и ленту, а не стоял маленькой картинкой */
+    let logoSvetlyy = false, logoBezFona = false;
+    function obrabotatLogo(url, done) {
+      const im = new Image();
+      im.onload = () => {
+        let W = im.naturalWidth || im.width, H = im.naturalHeight || im.height;
+        const k = Math.min(1, 1400 / Math.max(W, H)); W = Math.max(1, Math.round(W * k)); H = Math.max(1, Math.round(H * k));
+        const c = document.createElement('canvas'); c.width = W; c.height = H;
+        const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, W, H);
+        let d; try { d = x.getImageData(0, 0, W, H); } catch (e) { done(url, false, false); return; }
+        const p = d.data, N = W * H;
+        // цвет фона по краям картинки
+        const kraj = [];
+        for (let i = 0; i < W; i++) kraj.push(i, (H - 1) * W + i);
+        for (let i = 0; i < H; i++) kraj.push(i * W, i * W + W - 1);
+        let r = 0, g = 0, b = 0, a = 0;
+        for (const q of kraj) { r += p[q * 4]; g += p[q * 4 + 1]; b += p[q * 4 + 2]; a += p[q * 4 + 3]; }
+        r /= kraj.length; g /= kraj.length; b /= kraj.length; a /= kraj.length;
+        const dist = o => (Math.abs(p[o] - r) + Math.abs(p[o + 1] - g) + Math.abs(p[o + 2] - b)) / 3;
+        let rovnyh = 0; for (const q of kraj) if (dist(q * 4) < 24) rovnyh++;
+        let bezFona = a < 200; // уже прозрачный png
+        if (a >= 200 && rovnyh / kraj.length > .85) {
+          // цвет фона убираем по всей картинке: и вокруг логотипа, и внутри букв (О, Р, кольца); край мягкий, без каймы
+          for (let q = 0; q < N; q++) {
+            const dd = dist(q * 4);
+            if (dd < 70) p[q * 4 + 3] = Math.round(p[q * 4 + 3] * Math.max(0, (dd - 22) / 48));
+          }
+          x.putImageData(d, 0, 0); bezFona = true;
+        }
+        // пустые поля обрезаем
+        let x0 = W, y0 = H, x1 = -1, y1 = -1, sum = 0, cnt = 0;
+        for (let q = 0; q < N; q++) {
+          if (p[q * 4 + 3] > 24) {
+            const xx = q % W, yy = (q - xx) / W;
+            if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy;
+            sum += (.2126 * p[q * 4] + .7152 * p[q * 4 + 1] + .0722 * p[q * 4 + 2]) / 255; cnt++;
+          }
+        }
+        if (x1 < 0) { done(url, false, false); return; }
+        const pole = Math.round(Math.max(x1 - x0, y1 - y0) * .02);
+        x0 = Math.max(0, x0 - pole); y0 = Math.max(0, y0 - pole); x1 = Math.min(W - 1, x1 + pole); y1 = Math.min(H - 1, y1 + pole);
+        const c2 = document.createElement('canvas'); c2.width = x1 - x0 + 1; c2.height = y1 - y0 + 1;
+        c2.getContext('2d').drawImage(c, x0, y0, c2.width, c2.height, 0, 0, c2.width, c2.height);
+        done(c2.toDataURL('image/png'), bezFona && cnt && sum / cnt > .78, bezFona);
+      };
+      im.onerror = () => done(url, false, false); im.src = url;
+    }
     // логотип на шторе печатается одним цветом, как вышивка
     function makeInk(url, done) {
       const im = new Image();
@@ -252,9 +302,10 @@
         const p = d.data; let sum = 0, cnt = 0;
         for (let i = 0; i < p.length; i += 4) { const a = p[i + 3] / 255; if (a > .1) { sum += (.2126 * p[i] + .7152 * p[i + 1] + .0722 * p[i + 2]) / 255; cnt++; } }
         const svetlyyLogo = cnt && sum / cnt > .8;
+        const poFormе = logoBezFona; // фон убран: печатаем всю форму логотипа, а не только тёмные места
         const tint = (r, g, b) => {
           const o = x.createImageData(W, H), q = o.data;
-          for (let j = 0; j < p.length; j += 4) { const a = p[j + 3] / 255, l = (.2126 * p[j] + .7152 * p[j + 1] + .0722 * p[j + 2]) / 255; let inkA = a * (svetlyyLogo ? l : 1 - l); inkA = Math.min(1, inkA * 1.25); q[j] = r; q[j + 1] = g; q[j + 2] = b; q[j + 3] = Math.round(inkA * 255); }
+          for (let j = 0; j < p.length; j += 4) { const a = p[j + 3] / 255, l = (.2126 * p[j] + .7152 * p[j + 1] + .0722 * p[j + 2]) / 255; let inkA = poFormе ? a : a * (svetlyyLogo ? l : 1 - l); inkA = Math.min(1, inkA * 1.25); q[j] = r; q[j + 1] = g; q[j + 2] = b; q[j + 3] = Math.round(inkA * 255); }
           const c2 = document.createElement('canvas'); c2.width = W; c2.height = H; c2.getContext('2d').putImageData(o, 0, 0); return c2.toDataURL('image/png');
         };
         done({ light: tint(243, 234, 219), dark: tint(27, 21, 16) });
@@ -263,11 +314,15 @@
     }
     file.addEventListener('change', () => {
       const f = file.files && file.files[0]; if (!f) return;
-      if (logoUrl) URL.revokeObjectURL(logoUrl);
-      logoUrl = URL.createObjectURL(f); ink = null; lx.hidden = false; upl.textContent = 'Другой логотип'; brend.logo = true; render(); obnovitLentu();
-      makeInk(logoUrl, r => { ink = r; syncCurtain(); });
+      const syroy = URL.createObjectURL(f);
+      lx.hidden = false; upl.textContent = 'Другой логотип'; brend.logo = true;
+      obrabotatLogo(syroy, (url, svetlyy, bezFona) => {
+        URL.revokeObjectURL(syroy);
+        logoUrl = url; logoSvetlyy = svetlyy; logoBezFona = bezFona; ink = null; render(); obnovitLentu();
+        makeInk(logoUrl, r => { ink = r; render(); });
+      });
     });
-    lx.addEventListener('click', () => { if (logoUrl) URL.revokeObjectURL(logoUrl); logoUrl = null; ink = null; file.value = ''; lx.hidden = true; upl.textContent = 'Загрузить логотип'; brend.logo = false; render(); obnovitLentu(); });
+    lx.addEventListener('click', () => { logoUrl = null; ink = null; logoSvetlyy = false; logoBezFona = false; file.value = ''; lx.hidden = true; upl.textContent = 'Загрузить логотип'; brend.logo = false; render(); obnovitLentu(); });
     tog.addEventListener('click', () => { tog.setAttribute('aria-pressed', tog.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); syncCurtain(); });
     layout(); render();
     // лента выезжает, когда примерку видно
