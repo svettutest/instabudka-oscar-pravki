@@ -27,8 +27,8 @@
     const tl = G.timeline();
     ['3', '2', '1'].forEach((c, i) => {
       tl.call(() => { cifra.textContent = c; })
-        .fromTo(cifra, { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, duration: .3, ease: 'power2.out' }, i ? '>' : 0)
-        .to(cifra, { opacity: 0, duration: .25, delay: .45 });
+        .fromTo(cifra, { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, duration: .16, ease: 'power2.out' }, i ? '>' : 0)
+        .to(cifra, { opacity: 0, duration: .16, delay: .12 });
     });
     tl.set(vsp, { background: 'transparent' })
       .to(svet, { opacity: 1, duration: .06 })
