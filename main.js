@@ -27,8 +27,8 @@
     const tl = G.timeline();
     ['3', '2', '1'].forEach((c, i) => {
       tl.call(() => { cifra.textContent = c; })
-        .fromTo(cifra, { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, duration: .16, ease: 'power2.out' }, i ? '>' : 0)
-        .to(cifra, { opacity: 0, duration: .16, delay: .12 });
+        .fromTo(cifra, { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, duration: .3, ease: 'power2.out' }, i ? '>' : 0)
+        .to(cifra, { opacity: 0, duration: .25, delay: .45 });
     });
     tl.set(vsp, { background: 'transparent' })
       .to(svet, { opacity: 1, duration: .06 })
@@ -276,9 +276,15 @@
       io.observe(prSek);
     }
   }
-  document.querySelector('[data-v-brend]')?.addEventListener('click', () => {
-    if (!(brend.tekst || brend.logo || brend.shtora !== 'красный')) return;
-    const r = document.querySelector('[data-vid-brend]'); if (r) { r.checked = true; obnovit(false); }
+  document.querySelector('[data-pr-vopros]')?.addEventListener('click', e => {
+    e.preventDefault();
+    const t = [
+      'Здравствуйте! Есть вопрос по фотобудке «Оскар».',
+      brend.tekst ? `Надпись на лайтбоксе: ${brend.tekst}.` : '',
+      brend.shtora !== 'красный' ? `Штора: ${brend.shtora}.` : '',
+      brend.logo ? 'Логотип пришлю файлом.' : ''
+    ].filter(Boolean).join('\n');
+    window.open(`https://t.me/${TG}?text=${encodeURIComponent(t)}`, '_blank', 'noopener');
   });
 
   /* ---------- 6. где стояла: перетаскивание ленты мышью ---------- */
@@ -356,10 +362,6 @@
     new IntersectionObserver(([e]) => { const b = idet; idet = e.isIntersecting; if (idet && !b) requestAnimationFrame(kadrPyli); }).observe(foto);
   }
 
-  /* ---------- вау: наезд камеры на будку при прокрутке первого экрана ---------- */
-  if (G && window.ScrollTrigger && !tiho && geroyFoto) {
-    G.to(geroyFoto, { scale: 1.16, yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.geroy', start: 'top top', end: 'bottom top', scrub: .6 } });
-  }
 
   /* ---------- вау: лента с камеры посетителя ---------- */
   const startK = document.querySelector('[data-kamera-start]');
@@ -384,9 +386,54 @@
     }
     g.putImageData(d, 0, 0);
   }
+  /* звук затвора из библиотеки Светы; звук разрешается нажатием «Сделать ленту» */
+  let zvuk = null, zvukBuf = null;
+  function gotovitZvuk() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      if (!zvuk) zvuk = new AC();
+      if (zvuk.state === 'suspended') zvuk.resume();
+      if (!zvukBuf) fetch('media/zatvor.mp3').then(r => r.arrayBuffer()).then(b => zvuk.decodeAudioData(b)).then(buf => { zvukBuf = buf; }).catch(() => {});
+    } catch (_) {}
+  }
+  function shchelk() {
+    try { if (!zvuk || !zvukBuf) return; const s = zvuk.createBufferSource(); s.buffer = zvukBuf; s.connect(zvuk.destination); s.start(); } catch (_) {}
+  }
+  /* камера: сначала с пожеланиями к размеру, если не вышло, любая камера; на Windows веб-камера включается не сразу */
+  async function vklyuchitKameru() {
+    const varianty = [{ video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 } }, audio: false }, { video: true, audio: false }];
+    let osh = null;
+    for (const v of varianty) {
+      try { return await navigator.mediaDevices.getUserMedia(v); }
+      catch (e) { osh = e; if (e && e.name === 'NotAllowedError' && !/system/i.test(e.message || '')) break; }
+    }
+    throw osh;
+  }
+  function tekstOshibki(e) {
+    const n = e && e.name, m = (e && e.message) || '';
+    if (n === 'NotAllowedError' && /system/i.test(m)) return 'Доступ к камере закрыт в настройках компьютера. На Windows: Параметры, Конфиденциальность, Камера, включите доступ для приложений и для классических приложений. Потом нажмите ещё раз.';
+    if (n === 'NotAllowedError' || n === 'SecurityError') return 'Браузер не дал доступ к камере. Нажмите на значок камеры в адресной строке, разрешите доступ и нажмите ещё раз.';
+    if (n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError') return 'Камеру сейчас занимает другая программа: Zoom, Teams, Skype или вкладка с видеозвонком. Закройте её и нажмите ещё раз.';
+    if (n === 'NotFoundError' || n === 'OverconstrainedError' || n === 'DevicesNotFoundError') return 'Камера не найдена. Подключите камеру и нажмите ещё раз.';
+    return 'Камера не включилась. Нажмите ещё раз или откройте страницу в Chrome.';
+  }
+  async function zhdatKartinku() {
+    if (!(video.readyState >= 2 && video.videoWidth)) {
+      await new Promise(r => { const t = setTimeout(r, 5000); video.addEventListener('loadeddata', () => { clearTimeout(t); r(); }, { once: true }); });
+    }
+    // веб-камера ноутбука первые доли секунды отдаёт чёрные кадры: ждём, пока появится картинка
+    const c = document.createElement('canvas'); c.width = 32; c.height = 24; const g = c.getContext('2d', { willReadFrequently: true });
+    for (let i = 0; i < 30; i++) {
+      if (video.videoWidth) {
+        try { g.drawImage(video, 0, 0, 32, 24); const p = g.getImageData(0, 0, 32, 24).data; let s = 0; for (let j = 0; j < p.length; j += 4) s += p[j] + p[j + 1] + p[j + 2]; if (s / (p.length / 4) / 3 > 10) return true; } catch (_) {}
+      }
+      await zhdat(150);
+    }
+    return !!video.videoWidth;
+  }
   function snyat() {
     const w = 520, h = 390, c = document.createElement('canvas'); c.width = w; c.height = h;
-    const g = c.getContext('2d'); const vw = video.videoWidth, vh = video.videoHeight;
+    const g = c.getContext('2d'); const vw = video.videoWidth || w, vh = video.videoHeight || h;
     const k = Math.max(w / vw, h / vh), sw = w / k, sh = h / k;
     g.translate(w, 0); g.scale(-1, 1);
     g.drawImage(video, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, w, h);
@@ -407,6 +454,7 @@
   }
   async function syomka() {
     if (idetSyomka) return; idetSyomka = true;
+    gotovitZvuk();
     oshK.hidden = true; gotovo.hidden = true; tochki.forEach(t => t.classList.remove('is-on'));
     // лента-пример уходит из лотка, пока снимаем свою
     if (G) G.set(lentaK, { x: 0, y: -lentaK.offsetHeight - 4, rotation: 0 }); else lentaK.style.transform = 'translateY(-110%)';
@@ -415,19 +463,26 @@
     ekran.scrollIntoView({ behavior: tiho ? 'auto' : 'smooth', block: 'center' });
     let potok;
     try {
-      potok = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 } }, audio: false });
+      potok = await vklyuchitKameru();
     } catch (e) {
-      oshK.textContent = 'Камера недоступна. Разрешите доступ к камере в настройках браузера и нажмите ещё раз.';
+      oshK.textContent = tekstOshibki(e);
       oshK.hidden = false; idetSyomka = false; return;
     }
     video.srcObject = potok; await video.play().catch(() => {});
+    const est = await zhdatKartinku();
+    if (!est) {
+      potok.getTracks().forEach(t => t.stop());
+      oshK.textContent = 'Камера включилась, но не передаёт картинку. Закройте Zoom, Teams, Skype и другие программы с камерой и нажмите ещё раз.';
+      oshK.hidden = false; idetSyomka = false; return;
+    }
     ekran.classList.add('is-kamera');
-    await zhdat(700);
+    await zhdat(500);
     const kadry = [];
     for (let i = 0; i < 4; i++) {
-      for (const c of ['3', '2', '1']) { otschet.textContent = c; await zhdat(620); }
+      for (const c of ['3', '2', '1']) { otschet.textContent = c; await zhdat(1000); }
       otschet.textContent = '';
       kadry.push(snyat());
+      shchelk();
       vsp2.style.transition = 'none'; vsp2.style.opacity = '1';
       await zhdat(60); vsp2.style.transition = 'opacity .5s'; vsp2.style.opacity = '0';
       tochki[i].classList.add('is-on');

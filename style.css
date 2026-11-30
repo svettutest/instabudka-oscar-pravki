@@ -694,11 +694,11 @@ main::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
 .gde__lenta { display: flex; gap: 24px; margin-top: 48px; padding: 0 max(var(--pole), calc((100vw - var(--wrap)) / 2)) 10px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: max(var(--pole), calc((100vw - var(--wrap)) / 2)); scrollbar-width: none; cursor: grab; }
 .gde__lenta::-webkit-scrollbar { display: none; }
 .gde__lenta.is-tyanut { cursor: grabbing; scroll-snap-type: none; }
-.gde__kadr { flex: none; width: min-content; margin: 0; scroll-snap-align: start; }
-.gde__kadr img { height: clamp(360px, 33vw, 500px); width: auto; max-width: none; aspect-ratio: var(--ar); object-fit: cover; border-radius: var(--r); pointer-events: none; user-select: none; box-shadow: 0 34px 60px -38px rgba(0,0,0,.95); }
+.gde__kadr { flex: none; width: clamp(270px, 25vw, 360px); margin: 0; scroll-snap-align: start; }
+.gde__kadr img { width: 100%; height: auto; max-width: none; aspect-ratio: 3 / 4; object-fit: cover; object-position: var(--pos, 50% 50%); border-radius: var(--r); pointer-events: none; user-select: none; box-shadow: 0 34px 60px -38px rgba(0,0,0,.95); }
 .gde__kadr figcaption { margin-top: 14px; font-size: 16px; line-height: 1.45; color: var(--moloko-tih); }
 @media (max-width: 760px) {
   .gde__lenta { gap: 14px; margin-top: 32px; }
-  .gde__kadr img { height: 340px; }
+  .gde__kadr { width: 70vw; }
   .gde__kadr figcaption { font-size: 15px; }
 }
