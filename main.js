@@ -174,9 +174,19 @@
         tekst.style.marginTop = (h * 0.655) + 'px';
       } else {
         tekst.style.marginTop = '';
-        const H = prSek.clientHeight, sc = Math.max(W / k.w, H / k.h);
-        w = k.w * sc; h = k.h * sc; top = (H - h) * 0.35;
-        left = (W - w) / 2 + Math.min(W * .07, 130); // будка правее центра: слева место для текста
+        // 02.12 Елизавета: «будка стала больше… кнопка и элементы наезжают на саму будку».
+        // Будка с лентой стоит в свободном месте справа от колонки с кнопками, не выше 62% блока;
+        // края кадра растворяются в фоне (маска в style.css).
+        const H = prSek.clientHeight;
+        const sr = prSek.getBoundingClientRect();
+        const textRight = Math.max(...[...tekst.querySelectorAll('*')].map(el => el.getBoundingClientRect().right), tekst.getBoundingClientRect().right) - sr.left;
+        const L0 = .355, R0 = .78, T0 = .12, B0 = .86; // будка и лента в долях кадра
+        const gap = Math.max(48, W * .035), mr = Math.max(28, W * .03);
+        const svobodno = W - textRight - gap - mr;
+        const sc = Math.min(Math.max(W / k.w, H / k.h), svobodno / ((R0 - L0) * k.w), (H * .62) / ((B0 - T0) * k.h));
+        w = k.w * sc; h = k.h * sc;
+        left = textRight + gap + (svobodno - (R0 - L0) * w) / 2 - L0 * w;
+        top = H * .5 - ((T0 + B0) / 2) * h;
       }
       Object.assign(stage.style, { width: w + 'px', height: h + 'px', top: top + 'px', left: left + 'px' });
       place(box, k.box); place(ovCur, k.cur);
